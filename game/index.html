@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Atelier — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="dot a"></span><span class="dot b"></span></div>
+      <div>
+        <h1>Twinlight Atelier</h1>
+        <p id="level-name">Spot the difference</p>
+      </div>
+    </div>
+    <div id="counter" role="status" aria-live="polite">
+      <div id="counter-big">0 of 7 found</div>
+      <div id="counter-sub">7 differences remain</div>
+      <div id="pips" aria-hidden="true"></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><label>Score</label><strong id="score">0</strong></div>
+      <div class="stat"><label>Time</label><strong id="clock">0:00</strong></div>
+      <div class="stat"><label>Streak</label><strong id="streak">×1</strong></div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="tag tag-a">Original</span></figcaption>
+      <canvas id="panel-a" width="600" height="540" tabindex="0" aria-label="Original picture. Click a difference, or move with arrow keys and press Enter."></canvas>
+    </figure>
+    <div id="divider" aria-hidden="true"><span>vs</span></div>
+    <figure class="panel-wrap">
+      <figcaption><span class="tag tag-b">Twin</span></figcaption>
+      <canvas id="panel-b" width="600" height="540" tabindex="0" aria-label="Twin picture with differences. Click a difference, or move with arrow keys and press Enter."></canvas>
+    </figure>
+    <canvas id="fx" width="1280" height="800" aria-hidden="true"></canvas>
+
+    <section id="overlay" class="show">
+      <div class="card" id="overlay-card"></div>
+    </section>
+  </main>
+
+  <footer id="controls">
+    <button id="btn-hint" type="button">💡 Hint <span id="hints-left">(3)</span></button>
+    <button id="btn-lens" type="button" aria-pressed="false">🔍 Magnifier (hold M)</button>
+    <button id="btn-pause" type="button">⏸ Pause (P)</button>
+    <button id="btn-restart" type="button">↻ Restart level</button>
+    <button id="btn-levels" type="button">▦ Levels</button>
+    <button id="btn-sound" type="button" aria-pressed="true">♪ Sound on</button>
+    <p class="keys">Click either picture · Arrow keys + Enter · H hint · M magnifier · P pause</p>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
